@@ -22,5 +22,8 @@
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
+  },
+  "allowScripts": {
+    "sqlite3@5.1.7": true
   }
 }

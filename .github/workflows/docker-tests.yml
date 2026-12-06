@@ -1,0 +1,33 @@
+name: Testes com docker
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ci:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Checkout repository
+          uses: actions/checkout@v4
+
+        - name: Set up Docker compose
+          run: docker compose up -d backend frontend
+
+        - name: Wait for services to be ready
+          run: sleep 10
+
+        - name: Run tests
+          run: docker compose run --rm cypress
+
+        - name: Save test results
+          if: always()
+          uses: actions/upload-artifact@v4
+          with:
+            name: cypress-results 
+            path: |
+                cypress-videos
+                cypress-screenshots
+        
